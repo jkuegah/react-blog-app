@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ThemeContext } from '../../context/ThemeContext';
-import styles from './Navbar.module.css';
+import styles from './NavBar.module.css';
 
 export default function Navbar() {
   const { theme, toggleTheme } = useContext(ThemeContext);

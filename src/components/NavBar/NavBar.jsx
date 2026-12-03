@@ -1,27 +1,45 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ThemeContext } from '../../context/ThemeContext';
+import { AuthContext } from '../../context/AuthContext';
 import styles from './NavBar.module.css';
 
-export default function Navbar() {
+export default function NavBar() {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const { user, logout } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   return (
-    <header className={`${styles.header} ${styles[theme]}`}>
-      <div className={styles.logo}>
-        <Link to="/">My Tech Blog</Link>
-      </div>
-      <nav>
-        <ul className={styles.navList}>
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
-          <li>
-            <button className={styles.themeBtn} onClick={toggleTheme}>
-              {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
+    <nav className={`${styles.navbar} ${styles[theme]}`}>
+      <Link to="/" className={styles.logo}>
+        DevPulse
+      </Link>
+
+      <div className={styles.links}>
+        <Link to="/">Home</Link>
+        <Link to="/posts">Blog</Link>
+        <Link to="/contact">Contact</Link>
+
+        {user ? (
+          <>
+            <span>Hi, {user.username}</span>
+            <button onClick={handleLogout} className={styles.themeBtn}>
+              Logout
             </button>
-          </li>
-        </ul>
-      </nav>
-    </header>
+          </>
+        ) : (
+          <Link to="/login">Login</Link>
+        )}
+
+        <button onClick={toggleTheme} className={styles.themeBtn}>
+          {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+        </button>
+      </div>
+    </nav>
   );
 }

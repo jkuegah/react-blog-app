@@ -18,7 +18,6 @@ export default function BlogPostsPage() {
         return res.json();
       })
       .then((data) => {
-        
         setPosts(data.slice(0, 10));
         setLoading(false);
       })
@@ -33,7 +32,15 @@ export default function BlogPostsPage() {
 
   return (
     <div className={styles.container}>
-      <h2>Latest Blog Posts</h2>
+      <h2
+        style={{
+          textAlign: 'center',
+          marginBottom: '1.5rem',
+          color: theme === 'light' ? '#1e293b' : '#ffffff',
+        }}
+      >
+        Latest Blog Posts
+      </h2>
       <div className={styles.grid}>
         {posts.map((post) => (
           <article key={post.id} className={`${styles.card} ${styles[theme]}`}>

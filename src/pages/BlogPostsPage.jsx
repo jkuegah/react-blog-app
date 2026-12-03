@@ -46,4 +46,12 @@ export default function BlogPostsPage() {
           <article key={post.id} className={`${styles.card} ${styles[theme]}`}>
             <h3>{post.title}</h3>
             <p>{post.body.substring(0, 100)}...</p>
-            <Link to
+            <Link to={`/post/${post.id}`} className={styles.readMore}>
+              Read Full Post →
+            </Link>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -11,8 +11,10 @@ export default function HomePage() {
   return (
     <div>
       <section className={styles.hero}>
-        <h1>Welcome to DevPulse Blog</h1>
-        <p>
+        <h1 style={{ color: theme === 'dark' ? '#ffffff' : '#1e293b' }}>
+          Welcome to DevPulse Blog
+        </h1>
+        <p style={{ color: theme === 'dark' ? '#cbd5e1' : '#334155' }}>
           Discover articles from developers around the world, explore real-time
           discussions, and join the community to share your thoughts.
         </p>

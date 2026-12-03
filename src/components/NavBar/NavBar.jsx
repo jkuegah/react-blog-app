@@ -15,25 +15,62 @@ export default function NavBar() {
   };
 
   return (
-    <nav className={`${styles.navbar} ${styles[theme]}`}>
-      <Link to="/" className={styles.logo}>
+    <nav
+      className={`${styles.navbar} ${styles[theme]}`}
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: '1rem 2rem',
+      }}
+    >
+      <Link
+        to="/"
+        className={styles.logo}
+        style={{
+          color: '#ffffff',
+          fontWeight: 'bold',
+          fontSize: '1.25rem',
+          textDecoration: 'none',
+        }}
+      >
         DevPulse
       </Link>
 
-      <div className={styles.links}>
-        <Link to="/">Home</Link>
-        <Link to="/posts">Blog</Link>
-        <Link to="/contact">Contact</Link>
+      <div
+        className={styles.links}
+        style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}
+      >
+        <Link to="/" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+          Home
+        </Link>
+        <Link to="/posts" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+          Blog
+        </Link>
+        <Link to="/contact" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+          Contact
+        </Link>
 
         {user ? (
           <>
-            <span>Hi, {user.username}</span>
+            <span style={{ color: '#93c5fd', fontWeight: '500' }}>
+              Hi, {user.username}
+            </span>
             <button onClick={handleLogout} className={styles.themeBtn}>
               Logout
             </button>
           </>
         ) : (
-          <Link to="/login">Login</Link>
+          <Link
+            to="/login"
+            style={{
+              color: '#ffffff',
+              fontWeight: '600',
+              textDecoration: 'none',
+            }}
+          >
+            Login
+          </Link>
         )}
 
         <button onClick={toggleTheme} className={styles.themeBtn}>

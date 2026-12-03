@@ -45,10 +45,4 @@ export default function HomePage() {
           <p>Sign in with your account to join the conversation on any post.</p>
         </div>
         <div className={`${styles.featureCard} ${styles[theme]}`}>
-          <h3>Custom Reading Mode</h3>
-          <p>Switch seamlessly between Light and Dark themes anytime.</p>
-        </div>
-      </section>
-    </div>
-  );
-}
+          <h3>Custom R

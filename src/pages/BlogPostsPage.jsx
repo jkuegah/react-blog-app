@@ -36,7 +36,7 @@ export default function BlogPostsPage() {
         style={{
           textAlign: 'center',
           marginBottom: '1.5rem',
-          color: theme === 'light' ? '#1e293b' : '#ffffff',
+          color: theme === 'dark' ? '#ffffff' : '#1e293b',
         }}
       >
         Latest Blog Posts

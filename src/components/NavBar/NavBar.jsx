@@ -44,39 +44,4 @@ export default function NavBar() {
         <Link to="/" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
           Home
         </Link>
-        <Link to="/posts" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
-          Blog
-        </Link>
-        <Link to="/contact" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
-          Contact
-        </Link>
-
-        {user ? (
-          <>
-            <span style={{ color: '#93c5fd', fontWeight: '500' }}>
-              Hi, {user.username}
-            </span>
-            <button onClick={handleLogout} className={styles.themeBtn}>
-              Logout
-            </button>
-          </>
-        ) : (
-          <Link
-            to="/login"
-            style={{
-              color: '#ffffff',
-              fontWeight: '600',
-              textDecoration: 'none',
-            }}
-          >
-            Login
-          </Link>
-        )}
-
-        <button onClick={toggleTheme} className={styles.themeBtn}>
-          {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
-        </button>
-      </div>
-    </nav>
-  );
-}
+        <Link to="/posts" style
